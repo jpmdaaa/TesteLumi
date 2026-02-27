@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Invoice {
+  id                        String   @id @default(uuid())
+  numeroCliente             String   @map("numero_cliente")
+  mesReferencia             String   @map("mes_referencia")
+
+  energiaEletricaKwh        Float    @map("energia_eletrica_kwh")
+  energiaEletricaValor      Float    @map("energia_eletrica_valor")
+
+  energiaSceeeKwh           Float    @map("energia_sceee_kwh")
+  energiaSceeeValor         Float    @map("energia_sceee_valor")
+
+  energiaCompensadaKwh      Float    @map("energia_compensada_kwh")
+  energiaCompensadaValor    Float    @map("energia_compensada_valor")
+
+  contribIluminacaoValor    Float    @map("contrib_iluminacao_valor")
+
+  consumoEnergiaEletrica    Float    @map("consumo_energia_eletrica")
+  energiaCompensada         Float    @map("energia_compensada")
+  valorTotalSemGd           Float    @map("valor_total_sem_gd")
+  economiaGd                Float    @map("economia_gd")
+
+  createdAt                 DateTime @default(now()) @map("created_at")
+
+  @@map("invoices")
+}
