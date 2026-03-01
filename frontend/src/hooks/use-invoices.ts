@@ -35,7 +35,15 @@ export function useInvoices() {
       done();
     } catch (fetchError) {
       console.error('useInvoices.fetchInvoices: erro', fetchError);
-      fail((fetchError as Error).message);
+      let msg = (fetchError as Error).message || 'Erro desconhecido';
+
+      // detect common validation problems and show a clearer text
+      if (msg.includes('mes_referencia')) {
+        msg =
+          'O campo "mês de referência" precisa estar no formato MMM/AAAA, por exemplo SET/2024.';
+      }
+
+      fail(msg);
       toast.error('Nao foi possivel carregar as faturas.');
     }
   }

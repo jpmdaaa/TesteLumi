@@ -37,3 +37,20 @@ body {
 #root {
   min-height: 100vh;
 }
+
+/* month picker inputs were hard to read on the dark background; force a light
+   background and dark text so the selected value is always visible */
+input[type="month"] {
+  background-color: #ffffff;
+  color: #000000;
+  /* keep additional padding and appearance same as other inputs */
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #374151; /* same as border-lumi-border */
+}
+
+/* when focused, match the highlight color */
+input[type="month"]:focus {
+  outline: none;
+  border-color: #84ffef; /* border-lumi-highlight */
+}

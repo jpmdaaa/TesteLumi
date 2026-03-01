@@ -6,7 +6,24 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
   const response = await fetch(`${API_BASE}${path}`, init);
 
   if (!response.ok) {
-    const message = await response.text();
+    // try to parse JSON error body for better messaging
+    let message: string;
+    try {
+      const errBody = await response.json();
+      if (errBody && errBody.message) {
+        if (Array.isArray(errBody.message)) {
+          message = errBody.message.join(', ');
+        } else {
+          message = String(errBody.message);
+        }
+      } else {
+        message = JSON.stringify(errBody);
+      }
+    } catch {
+      // not JSON or failed, fall back to text
+      message = await response.text();
+    }
+
     console.error('apiRequest: erro', response.status, message);
     throw new Error(message || 'Erro na requisicao da API.');
   }

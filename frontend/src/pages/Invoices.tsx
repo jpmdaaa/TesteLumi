@@ -2,6 +2,7 @@ import { Search } from 'lucide-react';
 import { Button } from '../components/Button';
 import { InvoicesTable } from '../components/InvoicesTable';
 import { useInvoices } from '../hooks/use-invoices';
+import { MonthYearPicker } from '../components/MonthYearPicker';
 
 export function Invoices() {
   const { filters, setFilters, invoices, fetchInvoices, loading, error } = useInvoices();
@@ -16,23 +17,23 @@ export function Invoices() {
             value={filters.numero_cliente}
             onChange={(e) => setFilters((s) => ({ ...s, numero_cliente: e.target.value }))}
           />
-          <input
-            className="h-10 rounded-xl border border-lumi-border bg-lumi-card/70 px-3 text-sm outline-none transition focus:border-lumi-highlight"
-            placeholder="mes_referencia (SET/2024)"
+          <MonthYearPicker
+            className="w-full"
+            placeholder="mês referência"
             value={filters.mes_referencia}
-            onChange={(e) => setFilters((s) => ({ ...s, mes_referencia: e.target.value }))}
+            onChange={(val) => setFilters((s) => ({ ...s, mes_referencia: val }))}
           />
-          <input
-            className="h-10 rounded-xl border border-lumi-border bg-lumi-card/70 px-3 text-sm outline-none transition focus:border-lumi-highlight"
-            placeholder="mes_inicio (AGO/2024)"
+          <MonthYearPicker
+            className="w-full"
+            placeholder="início"
             value={filters.mes_inicio}
-            onChange={(e) => setFilters((s) => ({ ...s, mes_inicio: e.target.value }))}
+            onChange={(val) => setFilters((s) => ({ ...s, mes_inicio: val }))}
           />
-          <input
-            className="h-10 rounded-xl border border-lumi-border bg-lumi-card/70 px-3 text-sm outline-none transition focus:border-lumi-highlight"
-            placeholder="mes_fim (SET/2024)"
+          <MonthYearPicker
+            className="w-full"
+            placeholder="fim"
             value={filters.mes_fim}
-            onChange={(e) => setFilters((s) => ({ ...s, mes_fim: e.target.value }))}
+            onChange={(val) => setFilters((s) => ({ ...s, mes_fim: val }))}
           />
         </div>
 
