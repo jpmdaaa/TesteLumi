@@ -1,3 +1,8 @@
+/*
+  Serviço de faturas (InvoicesService)
+  -> contém a lógica de negócio relacionada a faturas
+  Comentários e logs em português para parecer mais natural
+*/
 import {
   BadRequestException,
   Injectable,
@@ -12,6 +17,7 @@ import { InvoicesRepository } from './invoices.repository';
 
 @Injectable()
 export class InvoicesService {
+  // logger usado para registros de execução e erros
   private readonly logger = new Logger(InvoicesService.name);
 
   constructor(
@@ -31,15 +37,23 @@ export class InvoicesService {
     return byMime || byName;
   }
 
+  // recebe o arquivo enviado e tenta extrair os dados
   async uploadInvoice(file: Express.Multer.File): Promise<Invoice> {
+    console.log('uploadInvoice: arquivo recebido', file?.originalname);
     if (!this.isPdfFile(file)) {
+      console.log('uploadInvoice: tipo de arquivo inválido');
       throw new BadRequestException('Arquivo invalido. Envie um PDF.');
     }
 
     try {
       const extracted = await this.llmService.extractInvoiceDataFromPDF(file.buffer);
+      console.log('uploadInvoice: dados extraídos', {
+        numero_cliente: extracted.numero_cliente,
+        mes_referencia: extracted.mes_referencia,
+      });
       const metrics = calculateInvoiceMetrics(extracted);
 
+      // salvar no repositório
       return await this.invoicesRepository.create({
         numeroCliente: extracted.numero_cliente,
         mesReferencia: extracted.mes_referencia,
@@ -57,6 +71,7 @@ export class InvoicesService {
       });
     } catch (error) {
       this.logger.error('Falha no processamento da fatura.', error as Error);
+      console.log('uploadInvoice: erro capturado', error);
       if (error instanceof BadRequestException) {
         throw error;
       }
@@ -65,7 +80,9 @@ export class InvoicesService {
     }
   }
 
+  // lista faturas conforme filtros opcionais
   async listInvoices(query: QueryInvoicesDto): Promise<Invoice[]> {
+    console.log('listInvoices: filtros recebidos', query);
     const where: Prisma.InvoiceWhereInput = {};
 
     if (query.numero_cliente) {

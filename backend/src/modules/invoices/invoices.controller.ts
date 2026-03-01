@@ -15,6 +15,7 @@ import { InvoicesService } from './invoices.service';
 
 @ApiTags('invoices')
 @Controller('invoices')
+// controlador HTTP para endpoints de faturas
 export class InvoicesController {
   constructor(private readonly invoicesService: InvoicesService) {}
 
@@ -49,6 +50,7 @@ export class InvoicesController {
     )
     file: Express.Multer.File,
   ) {
+    console.log('InvoicesController.uploadInvoice: chamada recebida');
     return this.invoicesService.uploadInvoice(file);
   }
 
@@ -59,6 +61,7 @@ export class InvoicesController {
   @ApiQuery({ name: 'mes_fim', required: false, description: 'Formato MMM/AAAA' })
   @Get()
   listInvoices(@Query() query: QueryInvoicesDto) {
+    console.log('InvoicesController.listInvoices: filtros', query);
     return this.invoicesService.listInvoices(query);
   }
 }

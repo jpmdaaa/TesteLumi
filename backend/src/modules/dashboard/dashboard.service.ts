@@ -1,3 +1,5 @@
+// serviço para fornecer dados agregados para dashboards
+// textos em português para manter o estilo consistente
 import { Injectable } from '@nestjs/common';
 import { InvoicesRepository } from '../invoices/invoices.repository';
 
@@ -5,10 +7,12 @@ import { InvoicesRepository } from '../invoices/invoices.repository';
 export class DashboardService {
   constructor(private readonly invoicesRepository: InvoicesRepository) {}
 
+  // sumariza consumo e energia compensada
   async getEnergyDashboard(): Promise<{
     consumo_energia_eletrica_kwh: number;
     energia_compensada_kwh: number;
   }> {
+    console.log('DashboardService.getEnergyDashboard: calculando totais');
     const totals = await this.invoicesRepository.aggregateTotals();
 
     return {
@@ -17,10 +21,12 @@ export class DashboardService {
     };
   }
 
+  // sumariza valores financeiros
   async getFinancialDashboard(): Promise<{
     valor_total_sem_gd: number;
     economia_gd: number;
   }> {
+    console.log('DashboardService.getFinancialDashboard: calculando totais');
     const totals = await this.invoicesRepository.aggregateTotals();
 
     return {

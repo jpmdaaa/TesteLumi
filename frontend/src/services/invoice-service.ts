@@ -1,6 +1,7 @@
 import type { EnergyDashboard, FinancialDashboard, Invoice } from '../types/invoice';
 import { apiRequest } from './api-client';
 
+// converte objeto de filtros em query string para a API
 function buildQuery(params: Record<string, string>): string {
   const searchParams = new URLSearchParams();
 
@@ -15,6 +16,7 @@ function buildQuery(params: Record<string, string>): string {
 }
 
 export async function uploadInvoice(file: File): Promise<Invoice> {
+  console.log('uploadInvoice (cliente): iniciando upload', file.name);
   const body = new FormData();
   body.append('file', file);
 
@@ -30,6 +32,7 @@ export async function listInvoices(filters: {
   mes_inicio: string;
   mes_fim: string;
 }): Promise<Invoice[]> {
+  console.log('listInvoices (cliente): filtros', filters);
   return apiRequest<Invoice[]>(`/invoices${buildQuery(filters)}`);
 }
 

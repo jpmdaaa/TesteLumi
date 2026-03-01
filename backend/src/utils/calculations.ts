@@ -1,6 +1,15 @@
+/*
+  Utilitários de cálculo para faturas
+  Comentários em português para documentar cada função.
+*/
 import { CalculatedInvoiceMetrics, ExtractedInvoiceData } from '../domain/invoice.types';
 
+// calcula métricas básicas usadas no armazenamento e dashboard
 export function calculateInvoiceMetrics(data: ExtractedInvoiceData): CalculatedInvoiceMetrics {
+  console.log('calculateInvoiceMetrics: recebendo dados', {
+    energia: data.energia_eletrica.kwh,
+    sceee: data.energia_sceee_sem_icms.kwh,
+  });
   const consumoEnergiaEletrica = data.energia_eletrica.kwh + data.energia_sceee_sem_icms.kwh;
   const energiaCompensada = data.energia_compensada_gd_i.kwh;
 

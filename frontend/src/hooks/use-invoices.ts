@@ -19,18 +19,22 @@ const initialFilters: InvoiceFilters = {
 };
 
 export function useInvoices() {
+  // estado local para filtros e resultados
   const [filters, setFilters] = useState<InvoiceFilters>(initialFilters);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const { loading, error, start, fail, done } = useAsyncState();
 
   async function fetchInvoices(customFilters = filters): Promise<void> {
+    console.log('useInvoices.fetchInvoices: iniciando', customFilters);
     start();
 
     try {
       const data = await listInvoices(customFilters);
       setInvoices(data);
+      console.log('useInvoices.fetchInvoices: recebidos', data.length, 'registros');
       done();
     } catch (fetchError) {
+      console.error('useInvoices.fetchInvoices: erro', fetchError);
       fail((fetchError as Error).message);
       toast.error('Nao foi possivel carregar as faturas.');
     }

@@ -1,3 +1,4 @@
+// componente principal da aplicação React, rotas em português
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './layout/AppLayout';
 import { Dashboard } from './pages/Dashboard';
